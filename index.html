@@ -9,7 +9,8 @@
 <meta name="description" content="أطلس | معدات فلاحية ومعدات التعاونيات بالمغرب: حفارات، مضخات، آلات الحراثة وقطع الأعشاب، مطحنة أملو. الثمن واضح والتوصيل لجميع المدن.">
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
-fbq('init','1858801875293088');fbq('init','2464610304344650');fbq('init','1101153339643794');fbq('track','PageView');
+var PXS=['1858801875293088','2464610304344650','1101153339643794'],_am={};try{_am=JSON.parse(localStorage.getItem('pxam')||'{}')}catch(e){}PXS.forEach(function(i){fbq('init',i,_am)});fbq('track','PageView');
+function pxAM(o){try{var ph=String(o.phone||'').replace(/\D/g,'').replace(/^0/,'212'),nm=String(o.name||'').trim().toLowerCase().split(/\s+/),am={ph:ph,fn:nm[0]||'',ln:nm.slice(1).join(' ')||'',ct:String(o.city||'').trim().toLowerCase().replace(/\s+/g,''),country:'ma'};if(o.email)am.em=String(o.email).trim().toLowerCase();Object.keys(am).forEach(function(k){if(!am[k])delete am[k]});try{localStorage.setItem('pxam',JSON.stringify(am))}catch(e){}PXS.forEach(function(i){fbq('init',i,am)})}catch(e){}}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1449,7 +1450,7 @@ function cartView(){
       note:"",fbc:fbIds().fbc,fbp:fbIds().fbp,ua:navigator.userAgent};
     const btn=f.querySelector('button[type=submit]'),bt=btn.textContent;btn.disabled=true;btn.textContent="كنصيفطو الطلب...";
     sendOrder(order).then(()=>{$("refNo").textContent=ref;f.hidden=true;$("orderDone").hidden=false;cartSet([]);
-      try{if(window.fbq)fbq("track","Lead",{value:total,currency:"MAD",content_ids:items.map(x=>x.p.id),content_type:"product",num_items:order.qty})}catch(_){}
+      try{if(window.fbq){pxAM(order);fbq("track","Lead",{value:total,currency:"MAD",content_ids:items.map(x=>x.p.id),content_type:"product",num_items:order.qty})}}catch(_){}
       $("orderDone").scrollIntoView({behavior:"smooth",block:"center"})},
      ()=>{btn.disabled=false;btn.textContent=bt;err.textContent="ما قدرناش نصيفطو الطلب، تأكد من الأنترنيت وعاود كليكي مرة أخرى."});
   });
@@ -1607,7 +1608,7 @@ function productView(p){
     const done=ok=>{
       if(!ok){btn.disabled=false;btn.textContent=btnTxt;let er=e.target.querySelector(".senderr");if(!er){er=document.createElement("p");er.className="note senderr";er.style.color="#c0392b";btn.after(er)}er.textContent="ما قدرناش نصيفطو الطلب، تأكد من الأنترنيت وعاود كليكي مرة أخرى.";return;}
       $("refNo").textContent=ref; e.target.hidden=true; $("orderDone").hidden=false; $("doneDep").hidden=!dep;$("doneDepv").textContent=depOf(total)||100;
-      try{if(window.fbq)fbq("track","Lead",Object.assign(pxd(p,total),{num_items:qty+c.ad.length,content_ids:[p.id].concat(c.ad.map(x=>x.id))}))}catch(_){}
+      try{if(window.fbq){pxAM(order);fbq("track","Lead",Object.assign(pxd(p,total),{num_items:qty+c.ad.length,content_ids:[p.id].concat(c.ad.map(x=>x.id))}))}}catch(_){}
       if(!window.__qfS)$("orderDone").scrollIntoView({behavior:"smooth",block:"center"});
     };
     const btnTxt=btn.textContent;
