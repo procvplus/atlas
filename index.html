@@ -364,6 +364,26 @@ section.s{padding-block:76px}
 .trustlist .ico3d{width:42px;height:42px;border-radius:12px}
 .trustlist .ico3d svg{width:22px;height:22px}
 
+
+/* media wall */
+.mwall{padding-top:8px}.mwall .mh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.mwall h2{margin:0;font-family:var(--f-display);font-size:clamp(1.35rem,3.4vw,1.9rem);color:var(--leaf)}.mwall .mh p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
+.mvids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.mv{position:relative;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:#0d1626;aspect-ratio:9/14;box-shadow:var(--shadow)}
+.mv video{width:100%;height:100%;object-fit:contain;background:#0d1626;display:block}
+.mv .mvplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55));color:#fff;cursor:pointer;font:inherit;font-weight:800}
+.mv .mvplay span{width:62px;height:62px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.mv .mvplay span svg{width:26px;height:26px}.mv .mvplay b{position:absolute;bottom:12px;inset-inline:12px;text-align:center;font-size:.95rem;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+.mv.on .mvplay{display:none}
+.mphotos{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:16px}
+.mphotos button{border:0;padding:0;border-radius:16px;overflow:hidden;background:#fff;box-shadow:var(--shadow);cursor:zoom-in;aspect-ratio:4/5}
+.mphotos img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}.mphotos button:hover img{transform:scale(1.04)}
+.mwall .mcta{display:flex;justify-content:center;margin-top:18px}
+.lbx{position:fixed;inset:0;z-index:90;background:rgba(5,12,8,.92);display:flex;align-items:center;justify-content:center;padding:16px}
+.lbx[hidden]{display:none}.lbx img{max-width:100%;max-height:86vh;border-radius:12px}
+.lbx .lx{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;font-weight:800;cursor:pointer}
+.lbx .ln{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.4rem;cursor:pointer}.lbx .ln.l{left:12px}.lbx .ln.r{right:12px}
+@media (max-width:520px){.mvids{grid-auto-columns:72%}.mphotos{grid-template-columns:1fr 1fr}}
 /* sticky + float */
 .sticky{position:fixed;inset:auto 0 0;z-index:45;background:#fff;box-shadow:0 -10px 30px -16px rgba(20,90,34,.6);
   padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
@@ -754,7 +774,7 @@ const P=[
    uses:["غرس الأشجار","تركيب الأعمدة","السياجات","أشغال الحفر"]},
   {id:"hafara25",adv:"web-hafara25",cat:"hfr",price:1350,badge:"2.5 خيل · ميشة 20 سم",name:"مثقاب الأرض 2.5 خيل · ميلونج",hook:"بغيتي تغرس وتحفر بلا فاس وبثمن مناسب؟",
    lead:"مثقاب الأرض (Tarière) بمحرك 2.5 خيل كيخدم بالميلونج (بنزين مخلوط مع الزيت)، وكيجي مع ميشة عرضها 20 سم وطولها 80 سم: حفرة ورا حفرة للغراسة والسياجات بلا تعب.",
-   imgs:["hafara25-1","hafara25-2"],
+   imgs:["hafara25-1","hafara25-2"],more:["hafara25-ad-4x5"],
    bens:[["2.5 خيل","محرك بنزين جوج أشواط","bolt"],["ميشة 20 سم","طول 80 سم","tools"],["ثمن مناسب","1350 درهم","shield"]],
    specs:[["المحرك","2.5 خيل · جوج أشواط"],["الوقود","ميلونج: بنزين مخلوط مع الزيت (Mélange 2 temps)"],["الميشة","وحدة: عرض 20 سم · طول 80 سم"],["المقبض","مزدوج بإطار حديد"]],
    uses:["غرس الأشجار","ثقوب الأعمدة","السياجات","أشغال الحفر"],
@@ -795,7 +815,7 @@ const P=[
    faq:[["شنو الفرق بينها وبين «الكربال بالسنان»؟","نفس الماكينة ونفس الثمن، الفرق غير فالراس: المدور كيطحن التربة ويخليها رطبة للغراسة، وبالسنان كيدخل فالأرض القاسحة."],["شنو كيجي معاها؟","المحرك مع الحمالة، العصا، راس الكربال المدور، ديسك 40 سنة، روليطة السبيبة والحماية."],["واش التركيب صعيب؟","لا، ساهل: كاين فيديو كيوريك خطوة بخطوة، وإلا احتاجيتي كنعاونوك فالتيليفون."],["شنو البنزين؟","ميلونج: كل لتر إيصانص معاه غلاقة ديال الزيت ديال جوج أشواط."]]},
   {adv:"web-hachach4t",id:"hachach4t",cat:"cut",price:1200,badge:"إيصانص صيك · روليطة الخيط",name:"آلة قطع الأعشاب · إيصانص صيك",hook:"الربيع والشوك غلبوك؟ الحل عندنا",
    lead:"آلة قطع الأعشاب (Débroussailleuse) بمحرك 4 أشواط كيخدم بالإيصانص صيك: بنزين بوحدو بلا ما تخلط الزيت. اقتصادية، وكتجي مع روليطة الخيط (Tête nylon) والديسكات.",
-   imgs:["hachach4t-1","hachach4t-2","hachach4t-3"],
+   imgs:["hachach4t-1","hachach4t-2","hachach4t-3"],more:["hachach4t-v3-4x5","hachach4t-ad-4x5"],
    bens:[["إيصانص صيك","بلا خلطة الزيت","drop"],["روليطة الخيط","للكازون والحواف","tools"],["اقتصادية","2 لتر لـ 8 سوايع","bolt"]],
    specs:[["المحرك","4 أشواط (139FA)"],["الوقود","إيصانص صيك: بنزين بوحدو بلا خلطة (Essence sec)"],["زيت المحرك","10W-40 Essence فالكارتير"],["الاستهلاك التقريبي","2 لتر فـ 8 سوايع ديال الخدمة"],["الملحقات","ديسك بالأسنان، ديسك مثلث، روليطة الخيط للكازون"],["المقبض","مزدوج"]],
    uses:["تنظيف الأراضي","الحدائق والكازون","حواف الطرق","الربيع والشوك"],
@@ -1525,6 +1545,14 @@ function productView(p){
     </div>
   </section>
 
+  ${(()=>{const vv=(p.adv?[p.adv]:[]).concat(p.vids||[]);const ph=p.imgs.concat(p.more||[]);if(vv.length+ph.length<3)return "";return `<section class="s mwall" id="mwall"><div class="wrap">
+    <div class="mh"><div><h2>شوف الماكينة بعينيك</h2><p>فيديوهات وتصاور حقيقيين ديال ${esc(p.name.split(" ·")[0])}: كيفاش كتجي، كيفاش كتركب وكيفاش كتخدم.</p></div></div>
+    ${vv.length?`<div class="mvids">${vv.map((k,i)=>`<div class="mv"><video preload="none" playsinline controls poster="${src(k)}" data-src="${vsrc(k)}"></video><button type="button" class="mvplay" aria-label="شغّل الفيديو"><span>${ic("play")}</span><b>${i===0?"شوف كيفاش كتخدم":"فيديو حقيقي "+(i+1)}</b></button></div>`).join("")}</div>`:""}
+    ${ph.length?`<div class="mphotos">${ph.map((k,i)=>`<button type="button" data-ph="${i}" aria-label="كبّر التصويرة ${i+1}"><img src="${src(k)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></button>`).join("")}</div>`:""}
+    <div class="mcta"><a class="btn btn-sun" href="#order" data-scroll>${ic("cart")}عجباتك؟ اطلبها دابا · <bdi class="num">${money(p.price)}</bdi> درهم</a></div>
+  </div></section>
+  <div class="lbx" id="lbx" hidden><button type="button" class="lx" aria-label="سد">×</button><button type="button" class="ln r" aria-label="اللي قبل">›</button><img alt=""><button type="button" class="ln l" aria-label="الجاية">‹</button></div>`})()}
+
   <section class="s" style="padding-top:20px">
     <div class="wrap pdet">
       <div style="display:grid;gap:24px;min-width:0">
@@ -1576,6 +1604,11 @@ function productView(p){
   const gn=document.getElementById("gnx"),gp=document.getElementById("gpv");if(gn)gn.onclick=()=>{gpause();gshow(gi+1)};if(gp)gp.onclick=()=>{gpause();gshow(gi-1)};
   app.querySelectorAll(".thumbs button").forEach(b=>b.onclick=()=>{gpause();gshow(+b.dataset.i)});
   view.addEventListener("pointerdown",()=>{if(view.querySelector("video"))gpause()});
+  app.querySelectorAll(".mv").forEach(mv=>{const v=mv.querySelector("video");mv.querySelector(".mvplay").onclick=()=>{app.querySelectorAll(".mv video").forEach(o=>{if(o!==v)o.pause()});if(!v.src)v.src=v.dataset.src;mv.classList.add("on");v.muted=false;v.play().catch(()=>{});gpause()}});
+  (()=>{const lb=document.getElementById("lbx");if(!lb)return;const phs=p.imgs.concat(p.more||[]);let li=0;const im=lb.querySelector("img");const go=i=>{li=(i+phs.length)%phs.length;im.src=src(phs[li])};
+    app.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>{go(+b.dataset.ph);lb.hidden=false});
+    lb.querySelector(".lx").onclick=()=>lb.hidden=true;lb.onclick=e=>{if(e.target===lb)lb.hidden=true};
+    lb.querySelector(".ln.l").onclick=()=>go(li+1);lb.querySelector(".ln.r").onclick=()=>go(li-1)})();
   let tx0=null;view.addEventListener("touchstart",e=>{tx0=e.touches[0].clientX},{passive:true});
   view.addEventListener("touchend",e=>{if(tx0===null)return;const dx=e.changedTouches[0].clientX-tx0;tx0=null;if(Math.abs(dx)>40){gpause();gshow(gi+(dx<0?1:-1))}},{passive:true});
   view.addEventListener("pointermove",e=>{const pr=document.getElementById("prod");if(!pr||e.pointerType!=="mouse")return;const r=view.getBoundingClientRect();pr.style.setProperty("--gx",(((e.clientX-r.left)/r.width-.5)*24)+"deg");pr.style.setProperty("--gy",(-((e.clientY-r.top)/r.height-.5)*14)+"deg")});
