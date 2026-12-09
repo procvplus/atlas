@@ -368,8 +368,8 @@ section.s{padding-block:76px}
 /* media wall */
 .mwall{padding-top:8px}.mwall .mh{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .mwall h2{margin:0;font-family:var(--f-display);font-size:clamp(1.35rem,3.4vw,1.9rem);color:var(--leaf)}.mwall .mh p{margin:4px 0 0;color:var(--muted);font-size:.92rem}
-.mvids{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,1fr);gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
-.mv{position:relative;scroll-snap-align:start;border-radius:18px;overflow:hidden;background:#0d1626;aspect-ratio:9/14;box-shadow:var(--shadow)}
+.mvids{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,260px));justify-content:center;gap:14px}
+.mv{position:relative;border-radius:18px;overflow:hidden;background:#0d1626;aspect-ratio:9/14;box-shadow:var(--shadow)}
 .mv video{width:100%;height:100%;object-fit:contain;background:#0d1626;display:block}
 .mv .mvplay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:0;background:linear-gradient(180deg,rgba(0,0,0,0) 40%,rgba(0,0,0,.55));color:#fff;cursor:pointer;font:inherit;font-weight:800}
 .mv .mvplay span{width:62px;height:62px;border-radius:50%;background:var(--sun);color:var(--sun-ink);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
@@ -383,7 +383,8 @@ section.s{padding-block:76px}
 .lbx[hidden]{display:none}.lbx img{max-width:100%;max-height:86vh;border-radius:12px}
 .lbx .lx{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;font-weight:800;cursor:pointer}
 .lbx .ln{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.4rem;cursor:pointer}.lbx .ln.l{left:12px}.lbx .ln.r{right:12px}
-@media (max-width:520px){.mvids{grid-auto-columns:72%}.mphotos{grid-template-columns:1fr 1fr}}
+.mv .msnd{position:absolute;top:10px;left:10px;z-index:3;border:0;border-radius:999px;background:var(--sun);color:var(--sun-ink);font:inherit;font-weight:800;font-size:.8rem;padding:6px 12px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}.mv .msnd[hidden]{display:none}
+@media (max-width:520px){.mvids{grid-template-columns:1fr 1fr;gap:10px}.mv{border-radius:14px}.mv .mvplay span{width:48px;height:48px}.mv .mvplay b{font-size:.8rem}.mphotos{grid-template-columns:1fr 1fr}}
 /* sticky + float */
 .sticky{position:fixed;inset:auto 0 0;z-index:45;background:#fff;box-shadow:0 -10px 30px -16px rgba(20,90,34,.6);
   padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
@@ -787,17 +788,9 @@ const P=[
    bens:[["متعددة","ديسكات + كاج الفصة","tools"],["مريحة","حزام ومقبض مزدوج","hand"],["52cc","للأعشاب الكثيفة","bolt"]],
    specs:[["المحرك","52cc · جوج أشواط"],["الوقود","ميلونج: بنزين مخلوط مع الزيت (Mélange)"],["الشفرات","ديسك مثلث + ديسك بالأسنان"],["الإكسسوارات","كاج الفصة، واقي، حزام الكتف، قرعة الخلط"],["المقبض","مزدوج"]],
    uses:["تنظيف الأراضي","الحدائق","حواف الطرق","حصاد الفصة"]},
-  {id:"hachkrbal",adv:"web-hachkrbal",cat:"cut",price:1650,badge:"2 ف 1 · حشاشة + كربال",name:"حشاشة الفصة وكربال فنفس الوقت 52cc",hook:"ماكينة وحدة: كتحش وكتكربل",
-   lead:"آلة 2 ف 1 بمحرك 52cc كيخدم بالميلونج: حشاشة للفصة والربيع، وكتبدل الرأس وكتولي كربال صغير للجنانات. كتجي كاملة: رأس الكربال، ديسك بسنان، روليطة الخيط والحماية.",
-   imgs:["hachkrbal-1","hachkrbal-2","hachkrbal-3"],
-   bens:[["2 ف 1","حشاشة + كربال","tools"],["52cc","محرك قوي","bolt"],["كاملة","الكربال + الديسك + الروليطة","hand"]],
-   specs:[["المحرك","52cc · جوج أشواط"],["الوقود","ميلونج: بنزين مخلوط مع الزيت (Mélange)"],["كتجي معاها","رأس الكربال، ديسك واحد بسنان، روليطة الخيط (Tête nylon)، الحماية والمقبض"],["الاستعمال","الحش، قص الربيع، والكربلة الخفيفة"]],
-   uses:["حش الفصة","تنظيف الأراضي","الكربلة فالجنانات","الحدائق"],
-   about:["كتخدم بها حشاشة عادية بالديسك بسنان ولا بالروليطة، ومن بعد كتبدل الرأس وكتولي كربال صغير يقلّب ليك التربة فالجنان.","ماكينة وحدة بلاصة جوج، وبثمن مناسب."],
-   faq:[["شنو كيجي معاها؟","الماكينة + رأس الكربال + ديسك واحد بسنان + روليطة الخيط + الحماية والمقبض. الكرطونة الخضرا فيها ديسك واحد بسنان."],["واش الكربال قوي؟","هو كربال صغير للجنانات والتربة الخفيفة، ماشي للحرث الكبير."],["شنو البنزين؟","ميلونج: بنزين مخلوط مع زيت جوج أشواط."]]},
   {id:"hachkrbal2",adv:"web-hachkrbal2",cat:"cut",price:1650,badge:"68cc · كربال بالسنان + حشاشة",name:"كربال بالسنان وحشاشة · محرك 68cc على الظهر",hook:"كتكربل حتى الأرض القاسحة وكتحش بماكينة وحدة",
    lead:"ماكينة 3 ف 1 بمحرك ميلونج 68cc، محمولة على الظهر: كربال بالسنان كيقلّب التربة القاسحة وكيخرّج العروق، وحشاشة بالديسك للربيع والحشيش، وروليطة السبيبة للكازون.",
-   imgs:["hachkrbal-8","hachkrbal-9","hachkrbal-4","hachkrbal-5"],vids:["v-hachkrbal2-detail","hachkrbal-real"],
+   imgs:["hachkrbal-4","hachkrbal-5"],vids:["v-hachkrbal2-detail","hachkrbal-real"],
    bens:[["3 ف 1","كربال + ديسك + سبيبة","tools"],["68cc","محرك ميلونج قوي","bolt"],["بالسنان","كيقلّب حتى الأرض القاسحة","hand"]],
    specs:[["المحرك","ميلونج 68cc · جوج أشواط"],["الوقود","ميلونج: كل لتر ديال الإيصانص معاه غلاقة ديال الزيت"],["راس الكربال","بالسنان (نجمة): كيدخل فالتربة القاسحة وكيقلّبها"],["الحمل","محمول على الظهر بالحمالة، والعصا مربوطة بكابل مرن"],["كتجي معاها","راس الكربال بالسنان، ديسك 40 سنة، روليطة السبيبة، الحماية والساروت"],["الاستعمال","الكربلة فالجنانات وتحت الشجر، حش الربيع والحشيش، قص الكازون"]],
    uses:["الكربلة فالأرض القاسحة","بين الشجر والجنانات","حش الربيع والحشيش","قص الكازون"],
@@ -806,7 +799,7 @@ const P=[
    faq:[["شنو الفرق بينها وبين «الكربال المدور»؟","نفس الماكينة ونفس الثمن، الفرق غير فالراس: هادي بالسنان (نجمة) كتدخل فالأرض القاسحة وكتقلّبها، والمدور كيطحن التربة ويرطّبها."],["شنو كيجي معاها؟","المحرك مع الحمالة، العصا، راس الكربال بالسنان، ديسك 40 سنة، روليطة السبيبة والحماية."],["واش التركيب صعيب؟","لا، ساهل: كاين فيديو كيوريك خطوة بخطوة، وإلا احتاجيتي كنعاونوك فالتيليفون."],["شنو البنزين؟","ميلونج: كل لتر إيصانص معاه غلاقة ديال الزيت ديال جوج أشواط."]]},
   {id:"hachkrbal3",adv:"web-hachkrbal3",cat:"cut",price:1650,badge:"68cc · كربال مدور + حشاشة",name:"كربال مدور وحشاشة · محرك 68cc على الظهر",hook:"كيطحن التربة ويقلّبها، وكيحش الربيع بماكينة وحدة",
    lead:"ماكينة 3 ف 1 بمحرك ميلونج 68cc، محمولة على الظهر: كربال مدور كيطحن التربة ويقلّبها ويخليها رطبة للغراسة، وحشاشة بالديسك للربيع والحشيش، وروليطة السبيبة للكازون.",
-   imgs:["hachkrbal-6","hachkrbal-7"],vids:["v-hachkrbal3-detail"],
+   imgs:["hachkrbal3-r1","hachkrbal3-r2","hachkrbal3-r3"],vids:["v-hachkrbal3-detail"],
    bens:[["3 ف 1","كربال + ديسك + سبيبة","tools"],["68cc","محرك ميلونج قوي","bolt"],["مدور","كيطحن التربة طحين","hand"]],
    specs:[["المحرك","ميلونج 68cc · جوج أشواط"],["الوقود","ميلونج: كل لتر ديال الإيصانص معاه غلاقة ديال الزيت"],["راس الكربال","مدور بالسكاكن: كيطحن التربة ويقلّبها ويخليها رطبة"],["الحمل","محمول على الظهر بالحمالة، والعصا مربوطة بكابل مرن"],["كتجي معاها","راس الكربال المدور، ديسك 40 سنة، روليطة السبيبة، الحماية والساروت"],["الاستعمال","تهيئة التربة للغراسة فالجنانات، حش الربيع والحشيش، قص الكازون"]],
    uses:["تهيئة التربة للغراسة","الجنانات والخضرة","حش الربيع والحشيش","قص الكازون"],
@@ -1547,7 +1540,7 @@ function productView(p){
 
   ${(()=>{const vv=(p.adv?[p.adv]:[]).concat(p.vids||[]);const ph=p.imgs.concat(p.more||[]);if(vv.length+ph.length<3)return "";return `<section class="s mwall" id="mwall"><div class="wrap">
     <div class="mh"><div><h2>شوف الماكينة بعينيك</h2><p>فيديوهات وتصاور حقيقيين ديال ${esc(p.name.split(" ·")[0])}: كيفاش كتجي، كيفاش كتركب وكيفاش كتخدم.</p></div></div>
-    ${vv.length?`<div class="mvids">${vv.map((k,i)=>`<div class="mv"><video preload="none" playsinline controls poster="${src(k)}" data-src="${vsrc(k)}"></video><button type="button" class="mvplay" aria-label="شغّل الفيديو"><span>${ic("play")}</span><b>${i===0?"شوف كيفاش كتخدم":"فيديو حقيقي "+(i+1)}</b></button></div>`).join("")}</div>`:""}
+    ${vv.length?`<div class="mvids">${vv.map((k,i)=>`<div class="mv"><button type="button" class="msnd" hidden>🔊 شغّل الصوت</button><video preload="none" playsinline controls poster="${src(k)}" data-src="${vsrc(k)}"></video><button type="button" class="mvplay" aria-label="شغّل الفيديو"><span>${ic("play")}</span><b>${i===0?"شوف كيفاش كتخدم":"فيديو حقيقي "+(i+1)}</b></button></div>`).join("")}</div>`:""}
     ${ph.length?`<div class="mphotos">${ph.map((k,i)=>`<button type="button" data-ph="${i}" aria-label="كبّر التصويرة ${i+1}"><img src="${src(k)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></button>`).join("")}</div>`:""}
     <div class="mcta"><a class="btn btn-sun" href="#order" data-scroll>${ic("cart")}عجباتك؟ اطلبها دابا · <bdi class="num">${money(p.price)}</bdi> درهم</a></div>
   </div></section>
@@ -1604,7 +1597,9 @@ function productView(p){
   const gn=document.getElementById("gnx"),gp=document.getElementById("gpv");if(gn)gn.onclick=()=>{gpause();gshow(gi+1)};if(gp)gp.onclick=()=>{gpause();gshow(gi-1)};
   app.querySelectorAll(".thumbs button").forEach(b=>b.onclick=()=>{gpause();gshow(+b.dataset.i)});
   view.addEventListener("pointerdown",()=>{if(view.querySelector("video"))gpause()});
-  app.querySelectorAll(".mv").forEach(mv=>{const v=mv.querySelector("video");mv.querySelector(".mvplay").onclick=()=>{app.querySelectorAll(".mv video").forEach(o=>{if(o!==v)o.pause()});if(!v.src)v.src=v.dataset.src;mv.classList.add("on");v.muted=false;v.play().catch(()=>{});gpause()}});
+  const mvs=[...app.querySelectorAll(".mv")];const mplay=(mv,snd)=>{const v=mv.querySelector("video");mvs.forEach(o=>{const ov=o.querySelector("video");if(ov!==v)ov.pause()});if(!v.src)v.src=v.dataset.src;mv.classList.add("on");v.muted=!snd;mv.querySelector(".msnd").hidden=snd;v.play().catch(()=>{v.muted=true;mv.querySelector(".msnd").hidden=false;v.play().catch(()=>{})});gpause()};
+  mvs.forEach(mv=>{const v=mv.querySelector("video");mv.querySelector(".mvplay").onclick=()=>mplay(mv,true);mv.querySelector(".msnd").onclick=()=>{v.muted=false;mv.querySelector(".msnd").hidden=true;v.play().catch(()=>{})};v.addEventListener("volumechange",()=>{if(!v.muted)mv.querySelector(".msnd").hidden=true});v.addEventListener("play",()=>{mvs.forEach(o=>{const ov=o.querySelector("video");if(ov!==v&&!ov.paused)ov.pause()})})});
+  if(mvs.length&&"IntersectionObserver" in window){let auto=false;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=mvs[0].querySelector("video");if(e.isIntersecting&&e.intersectionRatio>=.5){if(!auto){auto=true;mplay(mvs[0],false)}}else if(!e.isIntersecting){mvs.forEach(o=>o.querySelector("video").pause())}}),{threshold:[0,.5]});io.observe(app.querySelector(".mvids"))}
   (()=>{const lb=document.getElementById("lbx");if(!lb)return;const phs=p.imgs.concat(p.more||[]);let li=0;const im=lb.querySelector("img");const go=i=>{li=(i+phs.length)%phs.length;im.src=src(phs[li])};
     app.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>{go(+b.dataset.ph);lb.hidden=false});
     lb.querySelector(".lx").onclick=()=>lb.hidden=true;lb.onclick=e=>{if(e.target===lb)lb.hidden=true};
@@ -1737,6 +1732,7 @@ function route(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(h==="order")return;
   if(h==="cart"){cancelAnimationFrame(ringRAF);setSticky(null);cartView();view="cart";document.title="السلة | أطلس";scrollTo(0,0);return}
+  if(h==="p-hachkrbal"){history.replaceState(null,"","#p-hachkrbal2");return route()}
   if(h==="p-tetekrbal"){history.replaceState(null,"","#p-hachkrbal3");return route()}
   if(h.startsWith("p-")){const p=PF(x=>x.id===h.slice(2));if(p){cancelAnimationFrame(ringRAF);productView(p);setSticky(p);view=h;document.title=p.name+" | أطلس";scrollTo(0,0);return}}
   document.title="أطلس للمعدات الفلاحية";setSticky(null);
