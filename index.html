@@ -383,8 +383,9 @@ section.s{padding-block:76px}
 .lbx[hidden]{display:none}.lbx img{max-width:100%;max-height:86vh;border-radius:12px}
 .lbx .lx{position:absolute;top:14px;left:14px;width:44px;height:44px;border-radius:50%;border:0;background:#fff;font-size:1.4rem;font-weight:800;cursor:pointer}
 .lbx .ln{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:1.4rem;cursor:pointer}.lbx .ln.l{left:12px}.lbx .ln.r{right:12px}
+.mvids.one{grid-template-columns:minmax(0,440px)}.mvids.one .mv{aspect-ratio:4/5}
 .mv .msnd{position:absolute;top:10px;left:10px;z-index:3;border:0;border-radius:999px;background:var(--sun);color:var(--sun-ink);font:inherit;font-weight:800;font-size:.8rem;padding:6px 12px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}.mv .msnd[hidden]{display:none}
-@media (max-width:520px){.mvids{grid-template-columns:1fr 1fr;gap:10px}.mv{border-radius:14px}.mv .mvplay span{width:48px;height:48px}.mv .mvplay b{font-size:.8rem}.mphotos{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.mvids{grid-template-columns:1fr 1fr;gap:10px}.mvids.one{grid-template-columns:1fr}.mvids.odd .mv:first-child{grid-column:1/-1;aspect-ratio:4/5}.mv{border-radius:14px}.mv .mvplay span{width:48px;height:48px}.mv .mvplay b{font-size:.8rem}.mphotos{grid-template-columns:1fr 1fr}}
 /* sticky + float */
 .sticky{position:fixed;inset:auto 0 0;z-index:45;background:#fff;box-shadow:0 -10px 30px -16px rgba(20,90,34,.6);
   padding:10px max(16px,env(safe-area-inset-right,0px)) calc(12px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:14px}
@@ -1540,7 +1541,7 @@ function productView(p){
 
   ${(()=>{const vv=(p.adv?[p.adv]:[]).concat(p.vids||[]);const ph=p.imgs.concat(p.more||[]);if(vv.length+ph.length<3)return "";return `<section class="s mwall" id="mwall"><div class="wrap">
     <div class="mh"><div><h2>شوف الماكينة بعينيك</h2><p>فيديوهات وتصاور حقيقيين ديال ${esc(p.name.split(" ·")[0])}: كيفاش كتجي، كيفاش كتركب وكيفاش كتخدم.</p></div></div>
-    ${vv.length?`<div class="mvids">${vv.map((k,i)=>`<div class="mv"><button type="button" class="msnd" hidden>🔊 شغّل الصوت</button><video preload="none" playsinline controls poster="${src(k)}" data-src="${vsrc(k)}"></video><button type="button" class="mvplay" aria-label="شغّل الفيديو"><span>${ic("play")}</span><b>${i===0?"شوف كيفاش كتخدم":"فيديو حقيقي "+(i+1)}</b></button></div>`).join("")}</div>`:""}
+    ${vv.length?`<div class="mvids${vv.length===1?" one":vv.length%2?" odd":""}">${vv.map((k,i)=>`<div class="mv"><button type="button" class="msnd" hidden>🔊 شغّل الصوت</button><video preload="none" playsinline controls poster="${src(k)}" data-src="${vsrc(k)}"></video><button type="button" class="mvplay" aria-label="شغّل الفيديو"><span>${ic("play")}</span><b>${i===0?"شوف كيفاش كتخدم":"فيديو حقيقي "+(i+1)}</b></button></div>`).join("")}</div>`:""}
     ${ph.length?`<div class="mphotos">${ph.map((k,i)=>`<button type="button" data-ph="${i}" aria-label="كبّر التصويرة ${i+1}"><img src="${src(k)}" alt="${esc(p.name)}" loading="lazy" decoding="async"></button>`).join("")}</div>`:""}
     <div class="mcta"><a class="btn btn-sun" href="#order" data-scroll>${ic("cart")}عجباتك؟ اطلبها دابا · <bdi class="num">${money(p.price)}</bdi> درهم</a></div>
   </div></section>
@@ -1599,7 +1600,7 @@ function productView(p){
   view.addEventListener("pointerdown",()=>{if(view.querySelector("video"))gpause()});
   const mvs=[...app.querySelectorAll(".mv")];const mplay=(mv,snd)=>{const v=mv.querySelector("video");mvs.forEach(o=>{const ov=o.querySelector("video");if(ov!==v)ov.pause()});if(!v.src)v.src=v.dataset.src;mv.classList.add("on");v.muted=!snd;mv.querySelector(".msnd").hidden=snd;v.play().catch(()=>{v.muted=true;mv.querySelector(".msnd").hidden=false;v.play().catch(()=>{})});gpause()};
   mvs.forEach(mv=>{const v=mv.querySelector("video");mv.querySelector(".mvplay").onclick=()=>mplay(mv,true);mv.querySelector(".msnd").onclick=()=>{v.muted=false;mv.querySelector(".msnd").hidden=true;v.play().catch(()=>{})};v.addEventListener("volumechange",()=>{if(!v.muted)mv.querySelector(".msnd").hidden=true});v.addEventListener("play",()=>{mvs.forEach(o=>{const ov=o.querySelector("video");if(ov!==v&&!ov.paused)ov.pause()})})});
-  if(mvs.length&&"IntersectionObserver" in window){let auto=false;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=mvs[0].querySelector("video");if(e.isIntersecting&&e.intersectionRatio>=.5){if(!auto){auto=true;mplay(mvs[0],false)}}else if(!e.isIntersecting){mvs.forEach(o=>o.querySelector("video").pause())}}),{threshold:[0,.5]});io.observe(app.querySelector(".mvids"))}
+  if(mvs.length&&"IntersectionObserver" in window){let auto=false;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=mvs[0].querySelector("video");if(e.isIntersecting&&e.intersectionRatio>=.5){if(!auto){auto=true;mplay(mvs[0],true)}}else if(!e.isIntersecting){mvs.forEach(o=>o.querySelector("video").pause())}}),{threshold:[0,.5]});io.observe(app.querySelector(".mvids"))}
   (()=>{const lb=document.getElementById("lbx");if(!lb)return;const phs=p.imgs.concat(p.more||[]);let li=0;const im=lb.querySelector("img");const go=i=>{li=(i+phs.length)%phs.length;im.src=src(phs[li])};
     app.querySelectorAll("[data-ph]").forEach(b=>b.onclick=()=>{go(+b.dataset.ph);lb.hidden=false});
     lb.querySelector(".lx").onclick=()=>lb.hidden=true;lb.onclick=e=>{if(e.target===lb)lb.hidden=true};
