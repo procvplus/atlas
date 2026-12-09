@@ -1577,12 +1577,12 @@ function productView(p){
     </div>
   </section>`;
 
-  const view=document.getElementById("view");
+  const view=document.getElementById("view");let adSnd=true;
   function show(i){
     const m=media[i];
     if(m.t==="c") view.innerHTML=`<span class="sticker"><span>${p.vars?'<small>من</small>':''}<b class="num">${money(p.price)}</b><small>درهم</small></span></span><img class="prod" id="prod" src="${src(m.k)}" alt="${esc(p.name)}"><div class="podium"><div class="top"></div><div class="side"></div><div class="shadow"></div></div>`;
     else if(m.t==="a"){view.innerHTML=`<div class="advid"><div class="adbg" style="background-image:url('${src(m.k)}')"></div><video src="${vsrc(m.k)}" poster="${src(m.k)}" autoplay muted loop playsinline preload="auto"></video><button type="button" class="adsnd" aria-label="الصوت">${ic("play")}<span>شغّل الصوت</span></button></div>`;
-      const v=view.querySelector("video"),b=view.querySelector(".adsnd");try{v.play().catch(()=>{})}catch(_){}
+      const v=view.querySelector("video"),b=view.querySelector(".adsnd");const sOn=()=>{b.querySelector("span").textContent="سكّت الصوت";b.classList.add("on")};if(adSnd){adSnd=false;v.muted=false;v.play().then(()=>{if(v.muted)return;gstop=true;clearTimeout(gt);v.loop=false;sOn();v.onended=()=>{gstop=false;gshow(gi+1);gnext()}}).catch(()=>{v.muted=true;v.play().catch(()=>{})})}else{try{v.play().catch(()=>{})}catch(_){}}
       b.onclick=e=>{e.stopPropagation();gpause&&gpause();v.muted=!v.muted;if(!v.muted){v.currentTime=0;v.play().catch(()=>{})}b.querySelector("span").textContent=v.muted?"شغّل الصوت":"سكّت الصوت";b.classList.toggle("on",!v.muted)};}
     else if(m.t==="v") view.innerHTML=`<video class="photo" src="${vsrc(m.k)}" poster="${src(m.k)}" autoplay muted loop playsinline controls></video><span class="vlive">${ic("play")}فيديو حقيقي</span>`;
     else view.innerHTML=`<img class="photo" src="${src(m.k)}" alt="${esc(p.name)}">`;
@@ -1598,7 +1598,8 @@ function productView(p){
   const gn=document.getElementById("gnx"),gp=document.getElementById("gpv");if(gn)gn.onclick=()=>{gpause();gshow(gi+1)};if(gp)gp.onclick=()=>{gpause();gshow(gi-1)};
   app.querySelectorAll(".thumbs button").forEach(b=>b.onclick=()=>{gpause();gshow(+b.dataset.i)});
   view.addEventListener("pointerdown",()=>{if(view.querySelector("video"))gpause()});
-  const mvs=[...app.querySelectorAll(".mv")];const mplay=(mv,snd)=>{const v=mv.querySelector("video");mvs.forEach(o=>{const ov=o.querySelector("video");if(ov!==v)ov.pause()});if(!v.src)v.src=v.dataset.src;mv.classList.add("on");v.muted=!snd;mv.querySelector(".msnd").hidden=snd;v.play().catch(()=>{v.muted=true;mv.querySelector(".msnd").hidden=false;v.play().catch(()=>{})});gpause()};
+  if("IntersectionObserver" in window){new IntersectionObserver(es=>es.forEach(e=>{const hv=view.querySelector("video");if(!hv)return;if(!e.isIntersecting)hv.pause();else if(hv.paused&&!app.querySelector(".mv video:not([src=''])"))hv.play().catch(()=>{})}),{threshold:0}).observe(view)}
+  const mvs=[...app.querySelectorAll(".mv")];const mplay=(mv,snd)=>{const v=mv.querySelector("video");view.querySelectorAll("video").forEach(o=>o.pause());mvs.forEach(o=>{const ov=o.querySelector("video");if(ov!==v)ov.pause()});if(!v.src)v.src=v.dataset.src;mv.classList.add("on");v.muted=!snd;mv.querySelector(".msnd").hidden=snd;v.play().catch(()=>{v.muted=true;mv.querySelector(".msnd").hidden=false;v.play().catch(()=>{})});gpause()};
   mvs.forEach(mv=>{const v=mv.querySelector("video");mv.querySelector(".mvplay").onclick=()=>mplay(mv,true);mv.querySelector(".msnd").onclick=()=>{v.muted=false;mv.querySelector(".msnd").hidden=true;v.play().catch(()=>{})};v.addEventListener("volumechange",()=>{if(!v.muted)mv.querySelector(".msnd").hidden=true});v.addEventListener("play",()=>{mvs.forEach(o=>{const ov=o.querySelector("video");if(ov!==v&&!ov.paused)ov.pause()})})});
   if(mvs.length&&"IntersectionObserver" in window){let auto=false;const io=new IntersectionObserver(es=>es.forEach(e=>{const v=mvs[0].querySelector("video");if(e.isIntersecting&&e.intersectionRatio>=.5){if(!auto){auto=true;mplay(mvs[0],true)}}else if(!e.isIntersecting){mvs.forEach(o=>o.querySelector("video").pause())}}),{threshold:[0,.5]});io.observe(app.querySelector(".mvids"))}
   (()=>{const lb=document.getElementById("lbx");if(!lb)return;const phs=p.imgs.concat(p.more||[]);let li=0;const im=lb.querySelector("img");const go=i=>{li=(i+phs.length)%phs.length;im.src=src(phs[li])};
