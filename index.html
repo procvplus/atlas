@@ -1100,7 +1100,7 @@ P.push(
   faq:[["واش البطارية والشارجور معاها؟","حسب الكارطون: بطارية وحدة وشارجور ومقبض جانبي. الديسك ماشي معاها."],["شحال كتخدم البطارية؟","حسب الخدمة. للقطع الخفيف كتخدم مدة مزيانة، وكتشارجي من جديد."],["واش البطارية كتصلح لعدة أخرى؟","البطارية 20V ديال Jadever كتصلح لبزاف ديال العدة ديالهم."]]}
 );
 
-P.push({id:"sprayer16",cat:"tools",price:350,addon:250,badge:"16 لتر",name:"رشاشة الظهر Jadever ‏16 لتر",hook:"رش الدوا والسماد السائل بسهولة",
+P.push({id:"sprayer16",cat:"tools",price:350,nodisc:1,badge:"16 لتر",name:"رشاشة الظهر Jadever ‏16 لتر",hook:"رش الدوا والسماد السائل بسهولة",
   lead:"رشاشة الظهر (Pulvérisateur à dos) من Jadever، 16 لتر بالضخ اليدوي: لرش الأدوية، المبيدات والسماد السائل فالجرادي والضيعات.",
   imgs:["sprayer16-1","sprayer16-2"],
   bens:[["16 لتر","خزان كبير","drop"],["يدوية","بلا بنزين بلا ضو","hand"],["خفيفة","حزام الظهر","shield"]],
@@ -1130,9 +1130,6 @@ const PACKS=[
   {id:"pack-lavage",items:["generator","washer","vacuum"],price:5200,name:"عرض اللافاج: مولّد + نيتوايور + أسبيراتور",hook:"مشروع لافاج متنقل كامل، تخدم فين ما بغيتي",
    lead:"كلشي اللي محتاج باش تبدا مشروع ديال غسيل الطوموبيلات: المولّد Jadever كيعطيك الضو فين ما كنتي، النيتوايور DINGQI كيغسل بالضغط العالي، والأسبيراتور COMET كينقي الداخل. وفّر 600 درهم على الثمن ديالهم بوحدهم.",
    uses:["مشروع لافاج متنقل","غسيل الطوموبيلات فالدار","الكراجات والمحطات","الضيعات والماكينات"]},
-  {id:"pack-ghrasa",items:["hafara","sprayer16"],price:2450,name:"عرض الغراسة: حفّارة + رشاشة",hook:"حفر الثقب ورش الدوا، فعرض واحد",
-   lead:"كتحفر الثقب ديال الأشجار بالحفّارة بالعجلة، ومن بعد كتعالج وتسمّد بالرشاشة ديال الظهر. كلشي اللي محتاج للغراسة فعرض واحد وبثمن أقل.",
-   uses:["غرس الأشجار","تحضير ثقوب السياج","رش الدوا والسماد","الجرادي والضيعات"]},
   {id:"pack-jarda",items:["tondeuse","hachach"],price:4290,name:"عرض الجردة: طندوزة + آلة قطع الأعشاب",hook:"العشب مقصوص والحواشي نقيين",
    lead:"الطندوزة كتقص العشب فالبلايص الواسعة، وآلة قطع الأعشاب كتوصل للحواشي، تحت الشجر وجنب الحيوط. جوج ماكينات بالبنزين لجردة نقية.",
    uses:["الجرادي والفيلات","الحواشي وتحت الشجر","تنقية الأراضي","الملاعب والمساحات الخضراء"]},
@@ -1183,13 +1180,13 @@ const cartAdd=(id,q=1)=>{const _o=PF(y=>y.id===id);if(_o&&_o.oos)return;const a=
   try{if(window.fbq)fbq("track","AddToCart",pxd(p,p.price*q))}catch(_){}
   toast(`<span>${ic("check",3)}<b>تزاد للسلة:</b> ${esc(p.name)}</span><a href="#cart">كمّل الطلب (${cartCount()})</a>`)};
 const OFF=v=>v>=1000?100:Math.max(20,Math.round(v*0.1/10)*10);
-const AOFF=x=>x.addon?x.price-x.addon:OFF(x.price);
+const AOFF=x=>x.nodisc?0:x.addon?x.price-x.addon:OFF(x.price);
 const PK2=()=>PACKS.map(k=>({k,ids:k.items,save:k.items.reduce((a,id)=>a+PF(x=>x.id===id).price,0)-k.price}));
-const pairOff=(mainId,x)=>{const k=PK2().find(z=>z.ids.length===2&&z.ids.includes(mainId)&&z.ids.includes(x.id));return x.addon?AOFF(x):(k?Math.max(k.save,OFF(x.price)):OFF(x.price))};
+const pairOff=(mainId,x)=>{if(x.nodisc)return 0;const k=PK2().find(z=>z.ids.length===2&&z.ids.includes(mainId)&&z.ids.includes(x.id));return x.addon?AOFF(x):(k?Math.max(k.save,OFF(x.price)):OFF(x.price))};
 const cartOffs=items=>{const ids=items.map(x=>x.p.id),used=new Set();items.forEach(x=>{x.off=0;x.why=""});
   PK2().sort((a,b)=>b.save-a.save).forEach(z=>{if(z.ids.every(id=>ids.includes(id)&&!used.has(id))){z.ids.forEach(id=>used.add(id));const t=items.filter(x=>z.ids.includes(x.p.id)).sort((a,b)=>a.p.price-b.p.price)[0];t.off=t.p.addon?AOFF(t.p):Math.max(z.save,OFF(t.p.price));t.why="pack"}});
-  let firstMain=null;items.forEach(x=>{if(!x.why&&!x.p.addon&&firstMain===null)firstMain=x});if(!firstMain)firstMain=items.find(x=>!x.why)||null;items.forEach(x=>{if(items.length>1&&!x.why&&x!==firstMain){x.off=AOFF(x.p);x.why="combo"}});return items};
-const comps=p=>{const ids=(COMP[p.id]||[]).concat(p.items?[]:PR().filter(x=>x.cat===p.cat&&x.id!==p.id).sort((a,b)=>a.price-b.price).map(x=>x.id));const out=[];ids.forEach(id=>{const x=PF(y=>y.id===id);if(x&&!x.oos&&x.id!==p.id&&!out.includes(x)&&!(p.items||[]).includes(x.id)&&!(p.vars||[]).some(v=>v[0]===x.id))out.push(x)});return out};
+  let firstMain=null;items.forEach(x=>{if(!x.why&&!x.p.addon&&!x.p.nodisc&&firstMain===null)firstMain=x});if(!firstMain)firstMain=items.find(x=>!x.why)||null;items.forEach(x=>{if(items.length>1&&!x.why&&!x.p.nodisc&&x!==firstMain){x.off=AOFF(x.p);x.why="combo"}});return items};
+const comps=p=>{const ids=(COMP[p.id]||[]).concat(p.items?[]:PR().filter(x=>x.cat===p.cat&&x.id!==p.id).sort((a,b)=>a.price-b.price).map(x=>x.id));const out=[];ids.forEach(id=>{const x=PF(y=>y.id===id);if(x&&!x.oos&&!x.nodisc&&x.id!==p.id&&!out.includes(x)&&!(p.items||[]).includes(x.id)&&!(p.vars||[]).some(v=>v[0]===x.id))out.push(x)});return out};
 
 const ic=(n,sw=2.2)=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round">${({
   pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>',
